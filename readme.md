@@ -138,7 +138,3 @@ yosys -p "read_verilog trace_recorder_top.v; synth -top trace_recorder_top; stat
 
 ---
 
-## Roadmap
-
-- **v1.0 (Current):** RTL implementation, self-checking testbench, waveform sign-off, and Yosys gate-level synthesis.
-- **v2.0 (Planned):** Physical design flow (floorplanning, placement, clock-tree synthesis, routing, and GDSII layout) using OpenLane with the SkyWater 130nm (`sky130A`) PDK.
