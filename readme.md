@@ -96,7 +96,7 @@ The self-checking testbench (`tb.v`) drives inputs on `negedge clk` to maintain 
 3. **Freeze & Noise Immunity:** Drives `0x99` onto `events` for 3 cycles after `capture_done` asserts to verify that `wr_en` stays low and memory contents do not change.
 4. **Chronological Readout Check:** Pulses `rd_en` for 16 cycles and verifies that `rd_data` outputs `0x18`..`0x23`, `0xEE`, `0xA1`, `0xA2`, `0xA3` in exact order.
 
-[Simulation Waveform](waveform.png)
+![Simulation Waveform](waveform.png)
 
 In the waveform above:
 - `wr_ptr` rolls over from `f` to `0` around `195 ns`, asserting `wrapped`.
