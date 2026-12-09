@@ -1,0 +1,9 @@
+{
+    "DESIGN_NAME": "trace_recorder_top",
+    "VERILOG_FILES": ["dir::../trace_recorder_top.v"],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10.0,
+    "FP_SIZING": "relative",
+    "FP_CORE_UTIL": 45,
+    "PL_TARGET_DENSITY_PCT": 55
+}
