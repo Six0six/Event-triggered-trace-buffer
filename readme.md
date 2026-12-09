@@ -96,7 +96,7 @@ The self-checking testbench (`tb.v`) drives inputs on `negedge clk` to maintain 
 3. **Freeze & Noise Immunity:** Drives `0x99` onto `events` for 3 cycles after `capture_done` asserts to verify that `wr_en` stays low and memory contents do not change.
 4. **Chronological Readout Check:** Pulses `rd_en` for 16 cycles and verifies that `rd_data` outputs `0x18`..`0x23`, `0xEE`, `0xA1`, `0xA2`, `0xA3` in exact order.
 
-![Simulation Waveform](waveform.png)
+[Simulation Waveform](waveform.png)
 
 In the waveform above:
 - `wr_ptr` rolls over from `f` to `0` around `195 ns`, asserting `wrapped`.
@@ -137,4 +137,25 @@ yosys -p "read_verilog trace_recorder_top.v; synth -top trace_recorder_top; stat
 ```
 
 ---
+
+---
+
+##RTL-to-GDSII Physical Design (SkyWater 130nm)
+
+Took `trace_recorder_top` through the open-source **OpenLane 2** ASIC flow targeting the **SkyWater 130nm (`sky130A`)** PDK at a **100 MHz (`10.0 ns`)** clock target.
+
+![SkyWater 130nm Physical Layout](layout.png)
+
+### Physical Sign-Off & PPA Metrics
+
+| Parameter | Result | Corner / Notes |
+| :--- | :--- | :--- |
+| **Process / Standard Cell Library** | SkyWater 130nm (`sky130_fd_sc_hd`) | OpenLane 2 Classic Flow (78 stages) |
+| **Die Area** | `18,547.6 µm²` | ~`136 µm × 136 µm` |
+| **Core Area** | `14,313.7 µm²` | `59.88%` standard-cell utilization |
+| **Standard-Cell Count** | `939` cells (`8,570.72 µm²`) | Includes CTS buffers, well taps, and decaps |
+| **Worst Setup Slack (WNS)** | `+2.38 ns` (`+5.29 ns` reg-to-reg) | `max_ss_100C_1v60` (~`131 MHz` $F_{\max}$) |
+| **Worst Hold Slack (WNS)** | `+0.13 ns` | `min_ff_n40C_1v95` |
+| **Total Power** | `1.63 mW` | `tt_025C_1v80` @ 100 MHz |
+| **DRC / LVS / Antenna** | **Passed / Passed / Passed** | `Circuits match uniquely` in Netgen |
 
